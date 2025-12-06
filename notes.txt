@@ -1,0 +1,4 @@
+superuser
+
+name - superuser
+password - Password for LittleLemon
