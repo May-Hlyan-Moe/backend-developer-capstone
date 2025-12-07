@@ -1,0 +1,24 @@
+{% extends "base.html" %} 
+{% load static %}
+
+{% block content %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-6">
+            <h1>Welcome to Little Lemon</h1>
+            <h2>Chicago</h2>
+            <p>
+                We are a family owned Mediterranean restaurant, focused on traditional recipes served with a modern twist.
+            </p>
+            <a href="{% url 'make_reservation' %}" class="reserve-button">
+                Reserve a Table
+            </a>
+        </div>
+        <div class="col-6">
+            <img src="https://meta-capstone-little-lemon.web.app/static/media/restaurantFood.e8abf5b772b6817189aa.jpg" alt="Delicious Food" class="img-fluid rounded">
+        </div>
+    </div>
+</div>
+
+{% endblock %}

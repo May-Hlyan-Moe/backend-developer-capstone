@@ -36,3 +36,22 @@ class Order(models.Model):
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='Pending')
     total = models.DecimalField(max_digits=8, decimal_places=2, default=0)
     date = models.DateTimeField(auto_now_add=True)
+
+class Booking(models.Model):
+    name = models.CharField(max_length=255)
+    email = models.EmailField()
+    guests = models.PositiveIntegerField(default=1)
+    date = models.DateField()
+    time = models.TimeField()
+
+class Reservation(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=100)
+    reservation_date = models.DateField()
+    reservation_time = models.TimeField()
+
+    class Meta:
+        unique_together = ('reservation_date', 'reservation_time')
+
+    def __str__(self):
+        return f"{self.name} - {self.reservation_time.strftime('%I %p')}"

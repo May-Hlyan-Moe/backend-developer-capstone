@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    <h1>
+        All Reservations
+    </h1>
+
+    <pre style="
+        background:#f5f5f5;
+        padding:20px;
+        font-size:14px;
+        border-radius:8px;
+        overflow-x:auto;
+        border:1px solid #ddd;
+    ">
+    {{ json_data }}
+    </pre>
+</div>
+
+{% endblock %}

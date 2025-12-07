@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Make a reservation</h1>
+
+    <form method="post" action="{% url 'make_reservation' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="reserve-button">Reserve</button>
+    </form>
+
+    <div class="bookings-list-container">
+        <h2>Bookings for Selected Date</h2>
+        <ul id="booking-list"></ul>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const dateInput = document.getElementById("id_reservation_date");
+    const bookingList = document.getElementById("booking-list");
+
+    // Auto-select today's date if empty
+    if (!dateInput.value) {
+        dateInput.valueAsDate = new Date();
+    }
+
+    function loadBookings() {
+        fetch(`/restaurant/api/bookings/${dateInput.value}/`)
+            .then(res => res.json())
+            .then(data => {
+                bookingList.innerHTML = "";
+
+                if (data.bookings.length === 0) {
+                    bookingList.innerHTML = `<li>No bookings for this date</li>`;
+                } else {
+                    data.bookings.forEach(b => {
+                        bookingList.innerHTML += `
+                            <li>${b.name} — ${b.reservation_time}</li>
+                        `;
+                    });
+                }
+            })
+            .catch(() => {
+                bookingList.innerHTML = "<li>Error loading bookings</li>";
+            });
+    }
+
+    loadBookings(); 
+    dateInput.addEventListener("change", loadBookings);
+});
+</script>
+
+{% endblock %}

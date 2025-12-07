@@ -4,11 +4,12 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-django = "*"
-djangorestframework = "*"
+django-extensions = "*"
 djangorestframework-simplejwt = "*"
+django = "*"
 
 [dev-packages]
+djangorestframework-simplejwt = "*"
 
 [requires]
 python_version = "3.12"
